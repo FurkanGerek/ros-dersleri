@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="main">
+    <xacro:include filename="inertial.xacro" />
+    <xacro:include filename="base.urdf.xacro" />
+    <xacro:include filename="wheel.urdf.xacro" />
+    <xacro:include filename="ros_control.xacro" />
+    <!-- <xacro:include filename="gazebo_control.xacro" /> -->
+</robot>

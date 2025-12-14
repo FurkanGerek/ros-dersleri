@@ -1,0 +1,9 @@
+<library path="robotvacuum_controller">
+    <class name="robotvacuum_controller/RobotVacuumController"
+        type="robotvacuum_controller::RobotVacuumController"
+        base_class_type="controller_interface::ControllerInterface">
+        <description>
+            Minimal differansiyel sürüş sistemli robot süpürge kontrolcüsü.
+        </description>
+    </class>
+</library>

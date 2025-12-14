@@ -1,0 +1,23 @@
+robotvacuum_controller:
+  wheel_separation: {
+    type: double,
+    default_value: 0.3,
+    description: "Tekerlekler arası mesafe"
+  }
+  radius: {
+    type: double,
+    default_value: 0.04,
+    description: "Tekerleklerın yarı çapı"
+  }
+
+  left_wheel_joint: {
+    type: string,
+    default_value: "left_wheel_joint",
+    description: "Sol tekerleğin joint ismi"
+  }
+
+  right_wheel_joint: {
+    type: string,
+    default_value: "right_wheel_joint",
+    description: "Sağ tekerleğin joint ismi"
+  }
