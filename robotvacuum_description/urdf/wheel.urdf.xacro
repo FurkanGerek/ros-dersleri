@@ -33,36 +33,45 @@
         </gazebo>
     </xacro:macro>
 
-    <xacro:wheel name="left" y="0.15" />
-    <xacro:wheel name="right" y="-0.15" />
+    <xacro:wheel name="left" y="0.2" />
+    <xacro:wheel name="right" y="-0.2" />
 
-    <link name="caster_wheel_link">
-        <visual>
-            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
-            <geometry>
-                <sphere radius="0.04" />
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
-            <geometry>
-                <sphere radius="0.04" />
-            </geometry>
-        </collision>
-        <xacro:inertial_sphere mass="0.1" radius="0.04">
-            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-        </xacro:inertial_sphere>
-    </link>
+    <xacro:macro name="caster_wheel" params="name x">
 
-    <joint name="caster_wheel_joint" type="fixed">
-        <origin xyz="0.15 0.0 -0.03" rpy="0.0 0.0 0.0" />
-        <parent link="base_link" />
-        <child link="caster_wheel_link" />
-    </joint>
+        <link name="${name}_caster_wheel_link">
+            <visual>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+                <geometry>
+                    <sphere radius="0.04" />
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+                <geometry>
+                    <sphere radius="0.04" />
+                </geometry>
+            </collision>
+            <xacro:inertial_sphere mass="0.1" radius="0.04">
+                <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            </xacro:inertial_sphere>
+        </link>
 
-    <gazebo reference="caster_wheel_link">
-        <material>Gazebo/Black</material>
-        <mu1 value="0.001" />
-        <mu2 value="0.001" />
-    </gazebo>
+        <joint name="${name}_caster_wheel_joint" type="fixed">
+            <origin xyz="${x} 0.0 -0.03" rpy="0.0 0.0 0.0" />
+            <parent link="base_link" />
+            <child link="${name}_caster_wheel_link" />
+        </joint>
+
+        <gazebo reference="${name}_caster_wheel_link">
+            <material>Gazebo/Black</material>
+            <mu1 value="0.001" />
+            <mu2 value="0.001" />
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:caster_wheel name="front" x="0.15" />
+    <xacro:caster_wheel name="back" x="-0.15" />
+
+
+
 </robot>
