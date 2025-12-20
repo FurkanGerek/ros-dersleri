@@ -1,0 +1,25 @@
+<launch>
+    <arg name="use_sim_time" default="true" description="Use simulation (Gazebo) clock if true"/>
+    <arg name="use_rviz" default="true" description="Start RViz2"/>
+
+    <arg name="cartographer_config_dir" default="$(find-pkg-share robotvacuum_cartographer)/config" description="Full path to config file to load"/>
+    <arg name="configuration_basename" default="robotvacuum_lds_2d.lua" description="Name of lua file for cartographer"/>
+
+    <arg name="resolution" default="0.05" description="Resolution of a grid cell in the published occupancy grid"/>
+    <arg name="publish_period_sec" default="1.0" description="OccupancyGrid publishing period"/>
+
+    <node pkg="cartographer_ros" exec="cartographer_node" name="cartographer_node" output="screen" args="-configuration_directory $(var cartographer_config_dir) -configuration_basename $(var configuration_basename)">
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node>
+
+    <include file="$(dirname)/occupancy_grid.launch.xml">
+        <arg name="use_sim_time" value="$(var use_sim_time)"/>
+        <arg name="resolution" value="$(var resolution)"/>
+        <arg name="publish_period_sec" value="$(var publish_period_sec)"/>
+    </include>
+
+    <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen" if="$(var use_rviz)" args="-d $(find-pkg-share robotvacuum_cartographer)/rviz/robotvacuum_cartographer.rviz">
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node>
+
+</launch>
