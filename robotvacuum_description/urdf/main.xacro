@@ -5,5 +5,6 @@
     <xacro:include filename="base.urdf.xacro" />
     <xacro:include filename="wheel.urdf.xacro" />
     <xacro:include filename="ros_control.xacro" />
+    <xacro:include filename="lidar.urdf.xacro" />
     <!-- <xacro:include filename="gazebo_control.xacro" /> -->
 </robot>
