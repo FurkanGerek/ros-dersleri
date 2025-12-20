@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-    <node pkg="controller_manager" exec="spawner" output="screen"
-        args="joint_state_broadcaster" />
+    <node pkg="controller_manager" exec="spawner" output="screen" args="joint_state_broadcaster" />
 
-    <node pkg="controller_manager" exec="spawner" output="screen"
-        args="robotvacuum_controller" />
+    <node pkg="controller_manager" exec="spawner" output="screen" args="diff_drive_controller" />
 </launch>
